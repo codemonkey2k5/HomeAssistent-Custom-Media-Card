@@ -1,6 +1,6 @@
 # Custom Media Card
 
-Custom Media Card is a dark Home Assistant media player. It resizes to fit your dashboard and finds your speakers automatically. It also has its own full-size view for Music Assistant, so you don't need a separate dashboard for browsing music.
+A dark media player card for Home Assistant. It fits itself to whatever space you give it and finds your speakers on its own. If you use Music Assistant, you can browse your music in a full-size view without building a separate dashboard for it.
 
 ![Wide layout](docs/images/layout-wide.png)
 
@@ -10,13 +10,13 @@ Tap the album artwork, or use the Browse or Queue button, to open the full-size 
 
 You can search all your Music Assistant providers or just your library. Browse by artist, album, song, playlist, or radio. There are filters for favorites and library items, and several ways to sort the results. Each track has a menu for playing it now or adding it to the queue.
 
-The queue loads in pages using `music_assistant.get_queue` with `limit` and `offset`. It marks the current and upcoming tracks, and you can clear it from there. You can also see the audio quality and source of the current track. If your player has a favorite button entity, the card shows a button for favoriting the track.
+The queue shows what's playing and what's up next, and you can clear it from there. Next to it you'll see the audio quality and source of the current track. If your player supports favorites, there's a heart button too.
 
 The card finds every available speaker without any setup. In the full-size view, speakers are grouped by Home Assistant area. You can change each speaker's volume and add speakers to a group or remove them. Unavailable speakers are listed in a section you can expand.
 
 The layout changes to suit the space on your dashboard, from a wide card to a single row. If the card is too small to show all your speakers, it hides that list. You can still open the full-size view from the artwork.
 
-You can use the card without Music Assistant. It only uses the standard Home Assistant and `music_assistant` actions, with no direct ingress connection. Without Music Assistant, it uses the standard `media_player` controls and `media_player/browse_media`.
+The card also works without Music Assistant, using the normal Home Assistant media controls and browser. Everything goes through Home Assistant's standard actions.
 
 ## Screenshots
 
@@ -69,13 +69,13 @@ show_volume: true
 
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
-| `entity` | string | *(auto)* | Optional `media_player` entity used as the starting speaker when set in YAML. Speakers are otherwise discovered automatically and chosen on the card. |
-| `layout` | string | `auto` | `auto` (adaptive) or `stacked` (vertical). |
-| `title` | string | `MUSIC` | Header title text. |
-| `subtitle` | string | *(auto)* | Optional header subtitle override. |
-| `show_artwork` | boolean | `true` | Show album artwork (tap to open full-size view). |
-| `show_seek` | boolean | `true` | Show seek bar and track timing. |
-| `show_volume` | boolean | `true` | Show inline volume slider and mute button. |
+| `entity` | string | *(auto)* | Speaker to start with. Optional, since you can pick one on the card. |
+| `layout` | string | `auto` | `auto` fits the space, `stacked` is always vertical. |
+| `title` | string | `MUSIC` | Title at the top of the card. |
+| `subtitle` | string | *(auto)* | Replaces the text next to the title. |
+| `show_artwork` | boolean | `true` | Show album artwork. When it's off, tap the song title to open the full-size view. |
+| `show_seek` | boolean | `true` | Show the seek bar and times. |
+| `show_volume` | boolean | `true` | Show the volume slider and mute button. |
 
 ## Feedback
 
