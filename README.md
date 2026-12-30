@@ -1,55 +1,63 @@
 # Custom Media Card
 
-A dark glass Home Assistant media player card with adaptive sizing, automatic speaker discovery, and a built-in full-size Media view for Music Assistant (Browse, Queue, and Speakers & rooms) — no separate dashboard required.
+Custom Media Card is a dark Home Assistant media player. It resizes to fit your dashboard and finds your speakers automatically. It also has its own full-size view for Music Assistant, so you don't need a separate dashboard for browsing music.
 
-![Wide Layout](docs/images/layout-wide.png)
+![Wide layout](docs/images/layout-wide.png)
 
 ## Features
 
-- **Full-size Media view built in** — Tap the album artwork (or Browse / Queue buttons) to open a full-screen 3-column Media view with a Now Playing rail, Browse / Queue / Speakers & rooms tabs, and a clear Back / Close button (or Escape).
-- **Rich Music Assistant browsing** — Search across all providers or your library, switch between **Artists**, **Albums**, **Songs**, **Playlists**, and **Radio**, filter by **All sources / Library / Favorites**, sort by **A to Z**, **Recently added**, **Recently played**, **Most played**, or **Random**, drill into artists/albums/playlists, and use per-track queue menus (**Play now**, **Play next**, **Add to queue**, **Replace queue**).
-- **Full queue view & Track Info** — Paginated queue via official `music_assistant.get_queue` (`limit`/`offset`) with **Now playing** / **Up next** markers, **Clear queue**, audio quality & source readout, and one-tap favorites when your player exposes a favorite button entity.
-- **Automatic speaker discovery & room grouping** — Every available speaker is auto-discovered with zero speaker configuration needed. In the full-size view, speakers are grouped by Home Assistant Area with per-speaker volume sliders, join/leave grouping, and a collapsible list of unavailable speakers.
-- **Adaptive responsive sizing** — Automatically adapts across wide, compact, stacked, and 1-row strip dashboard slots. When a card is too small to fit all available speakers cleanly, the inline speaker list hides automatically so you can tap the artwork for the full-size view.
-- **Works with or without Music Assistant** — Uses official Home Assistant and `music_assistant` actions only (no direct ingress) and falls back cleanly to standard `media_player` controls and `media_player/browse_media`.
+Tap the album artwork, or use the Browse or Queue button, to open the full-size view. It shows what's playing, with tabs for browsing, the queue, and speakers. Use the Back button or press Escape to close it.
+
+You can search all your Music Assistant providers or just your library. Browse by artist, album, song, playlist, or radio. There are filters for favorites and library items, and several ways to sort the results. Each track has a menu for playing it now or adding it to the queue.
+
+The queue loads in pages using `music_assistant.get_queue` with `limit` and `offset`. It marks the current and upcoming tracks, and you can clear it from there. You can also see the audio quality and source of the current track. If your player has a favorite button entity, the card shows a button for favoriting the track.
+
+The card finds every available speaker without any setup. In the full-size view, speakers are grouped by Home Assistant area. You can change each speaker's volume and add speakers to a group or remove them. Unavailable speakers are listed in a section you can expand.
+
+The layout changes to suit the space on your dashboard, from a wide card to a single row. If the card is too small to show all your speakers, it hides that list. You can still open the full-size view from the artwork.
+
+You can use the card without Music Assistant. It only uses the standard Home Assistant and `music_assistant` actions, with no direct ingress connection. Without Music Assistant, it uses the standard `media_player` controls and `media_player/browse_media`.
 
 ## Screenshots
 
-### Full-Size Media View — Browse & Speakers
-![Full-Size Browse View](docs/images/fullsize-browse.png)
+### Browse and speakers
+![Full-size browse view](docs/images/fullsize-browse.png)
 
-### Full-Size Media View — Queue
-![Full-Size Queue View](docs/images/fullsize-queue.png)
+### Queue
+![Full-size queue view](docs/images/fullsize-queue.png)
 
-### Adaptive Responsive Layouts
-![Responsive Layouts](docs/images/responsive-layouts.png)
+### Different card sizes
+![Responsive layouts](docs/images/responsive-layouts.png)
 
-### Visual Settings Editor
-![Settings Editor](docs/images/settings.png)
+### Settings
+![Settings editor](docs/images/settings.png)
 
 ## Installation
 
-### Home Assistant Marketplace (HACS) — Recommended
+### Home Assistant Marketplace (recommended)
 
-1. Once available in the Home Assistant Marketplace, open **Settings → Marketplace** (or **HACS**).
-2. Search for **Custom Media Card**.
-3. Open it, click **Download**, and reload your browser.
+1. Open Settings and choose Marketplace (also called HACS).
+2. Search for Custom Media Card and open it.
+3. Click Download, then reload your browser.
 
-### Custom Repository (Fallback)
+### Custom repository
 
-1. Open **Settings → Marketplace** (or **HACS**) and open the top-right **⋮** menu → **Custom repositories**.
-2. Add `https://github.com/codemonkey2k5/HomeAssistent-Custom-Media-Card` with category **Dashboard** (or **Lovelace**).
-3. Find **Custom Media Card**, click **Download**, and reload your browser.
+If you prefer to add the repository yourself:
 
-### Manual Installation
+1. Open Settings and go to Marketplace, or open HACS.
+2. Open the three-dot menu in the top right and choose Custom repositories.
+3. Add `https://github.com/codemonkey2k5/HomeAssistent-Custom-Media-Card` and set the category to Dashboard or Lovelace.
+4. Find Custom Media Card, click Download, and reload your browser.
 
-1. Download `custom-media-card.js` from the latest GitHub release and place it in `/config/www/`.
-2. Add `/local/custom-media-card.js` as a **JavaScript Module** under **Settings → Dashboards → Resources**.
+### Manual installation
+
+1. Download `custom-media-card.js` from the latest GitHub release and put it in `/config/www/`.
+2. Open Settings, then Dashboards, then Resources. Add `/local/custom-media-card.js` as a JavaScript Module.
 3. Reload your browser.
 
 ## Configuration
 
-Add the card through the visual dashboard editor (**Add Card → Custom Media Card**). No speaker setup is required — the card automatically discovers your available media players.
+Edit your dashboard, choose Add Card, and select Custom Media Card. You don't need to set up speakers because the card finds your media players automatically.
 
 ```yaml
 type: custom:custom-media-card
@@ -69,6 +77,6 @@ show_volume: true
 | `show_seek` | boolean | `true` | Show seek bar and track timing. |
 | `show_volume` | boolean | `true` | Show inline volume slider and mute button. |
 
-## Issues & Feedback
+## Feedback
 
-Please open an issue on [GitHub](https://github.com/codemonkey2k5/HomeAssistent-Custom-Media-Card/issues).
+To report a problem or suggest a change, open an issue on [GitHub](https://github.com/codemonkey2k5/HomeAssistent-Custom-Media-Card/issues).
